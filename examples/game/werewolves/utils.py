@@ -8,7 +8,7 @@ import numpy as np
 from prompt import EnglishPrompts as Prompts
 
 from agentscope.message import Msg, AudioBlock
-from agentscope.agent import ReActAgent, AgentBase
+from agentscope.agent import ReActAgent, AgentBase, UserAgent
 
 from agentscope.tts import TTSModelBase
 
@@ -26,19 +26,19 @@ def majority_vote(votes: list[str]) -> tuple:
     return result, conditions
 
 
-def names_to_str(agents: list[str] | list[ReActAgent]) -> str:
+def names_to_str(agents: list[str] | list[ReActAgent | UserAgent]) -> str:
     """Return a string of agent names."""
     if not agents:
         return ""
 
     if len(agents) == 1:
-        if isinstance(agents[0], ReActAgent):
+        if isinstance(agents[0], (ReActAgent, UserAgent)):
             return agents[0].name
         return agents[0]
 
     names = []
     for agent in agents:
-        if isinstance(agent, ReActAgent):
+        if isinstance(agent, (ReActAgent, UserAgent)):
             names.append(agent.name)
         else:
             names.append(agent)
@@ -102,11 +102,11 @@ class Players:
         self.current_alive = []
         self.all_players = []
 
-    def add_player(self, player: ReActAgent, role: str) -> None:
+    def add_player(self, player: ReActAgent | UserAgent, role: str) -> None:
         """Add a player to the game.
 
         Args:
-            player (`ReActAgent`):
+            player (`ReActAgent | UserAgent`):
                 The player to be added.
             role (`str`):
                 The role of the player.
@@ -129,11 +129,11 @@ class Players:
             raise ValueError(f"Unknown role: {role}")
         self.current_alive.append(player)
 
-    def update_players(self, dead_players: list[ReActAgent]) -> None:
+    def update_players(self, dead_players: list[ReActAgent | UserAgent]) -> None:
         """Update the current alive players.
 
         Args:
-            dead_players (`list[ReActAgent]`):
+            dead_players (`list[ReActAgent | UserAgent]`):
                 A list of dead players to be removed.
         """
         self.werewolves = [

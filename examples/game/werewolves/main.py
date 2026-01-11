@@ -6,7 +6,7 @@ import os
 
 from game import werewolves_game
 
-from agentscope.agent import ReActAgent
+from agentscope.agent import ReActAgent, UserAgent
 from agentscope.formatter import DashScopeMultiAgentFormatter
 from agentscope.model import DashScopeChatModel
 from agentscope.session import JSONSession
@@ -73,7 +73,7 @@ Your target is to win the game with your teammates as much as possible.
 - Don't repeat the others' speeches.""",
         model=DashScopeChatModel(
             api_key=os.environ.get("DASHSCOPE_API_KEY"),
-            model_name="qwen-flash",
+            model_name="qwen-plus",
         ),
         formatter=DashScopeMultiAgentFormatter(),
         # If you want to use TTS, uncomment the following lines and the
@@ -101,6 +101,7 @@ async def main() -> None:
 
     # Prepare 9 players, you can change their names here
     players = [get_official_agents(f"Player{_ + 1}") for _ in range(9)]
+    players[0] = UserAgent(name="Player1")
 
     # Note: You can replace your own agents here, or use all your own agents
 
