@@ -73,7 +73,7 @@ Your target is to win the game with your teammates as much as possible.
 - Don't repeat the others' speeches.""",
         model=DashScopeChatModel(
             api_key=os.environ.get("DASHSCOPE_API_KEY"),
-            model_name="qwen3-max",
+            model_name="qwen-flash",
         ),
         formatter=DashScopeMultiAgentFormatter(),
         # If you want to use TTS, uncomment the following lines and the
@@ -93,11 +93,11 @@ async def main() -> None:
 
     # Uncomment the following lines if you want to use Agentscope Studio
     # to visualize the game process.
-    # import agentscope
-    # agentscope.init(
-    #     studio_url="http://localhost:3000",
-    #     project="werewolf_game",
-    # )
+    import agentscope
+    agentscope.init(
+        studio_url="http://localhost:3000",
+        project="werewolf_game",
+    )
 
     # Prepare 9 players, you can change their names here
     players = [get_official_agents(f"Player{_ + 1}") for _ in range(9)]
